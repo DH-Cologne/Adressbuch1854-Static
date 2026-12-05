@@ -1,0 +1,203 @@
+#
+# jekyll
+#
+
+url: https://adressbuch1854.dhi-paris.fr
+
+collections:
+  _: &_ {output: true, permalink: /:collection/:name/}
+  arrondissements: *_
+  entries: *_
+  streets: *_
+
+defaults:
+  - scope: {type: arrondissements}
+    values: {layout: arrondissement}
+  - scope: {type: entries}
+    values: {layout: entry}
+  - scope: {type: streets}
+    values: {layout: street}
+
+exclude:
+  - Dockerfile
+  - README.md
+
+plugins:
+  - jekyll_sqlite
+  - jekyll-paginate
+  - jekyll-polyglot
+
+#
+# jekyll_sqlite
+#
+
+sqlite:
+
+  #
+  # arrondissements
+  #
+
+  - collection: arrondissements
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT id AS _id FROM arrondissements
+      ORDER BY _id ASC
+
+  - data: arrondissements
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT * FROM arrondissements
+      ORDER BY arrondissements.id ASC
+
+  - data: arrondissements.streets
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT streets.*
+      FROM arrondissements_streets AS _join
+      INNER JOIN streets
+      ON streets.id = _join.street_id
+      WHERE _join.arrondissement_id = :id
+      ORDER BY streets.id ASC
+
+  #
+  # entries
+  #
+
+  - collection: entries
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT id AS _id FROM entries
+      ORDER BY _id ASC
+
+  - data: entries
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT * FROM entries
+      ORDER BY entries.id ASC
+
+  - data: entries.addresses
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT addresses.*
+      FROM addresses_entries AS _join
+      INNER JOIN addresses
+      ON addresses.id = _join.address_id
+      WHERE _join.entry_id = :id
+      ORDER BY addresses.houseno ASC
+
+  - data: entries.addresses.streets
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT streets.*
+      FROM streets
+      WHERE streets.id = :street_id
+      ORDER BY streets.id ASC
+
+  - data: entries.addresses.streets.arrondissements
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT arrondissements.*
+      FROM arrondissements_streets AS _join
+      INNER JOIN arrondissements
+      ON arrondissements.id = _join.arrondissement_id
+      WHERE _join.street_id = :id
+      ORDER BY arrondissements.id ASC
+
+  - data: entries.normdata_references
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT normdata_references.*
+      FROM normdata_references
+      WHERE normdata_references.entry_id = :id
+      ORDER BY normdata_references.identifier ASC
+
+  - data: entries.original_references
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT original_references.*
+      FROM entries_original_references AS _join
+      INNER JOIN original_references
+      ON original_references.id = _join.original_reference_id
+      WHERE _join.entry_id = :id
+      ORDER BY original_references.id ASC
+
+  - data: entries.prof_categories
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT prof_categories.*
+      FROM prof_categories
+      WHERE prof_categories.id = :prof_category_id
+      ORDER BY prof_categories.name ASC
+
+  - data: entries.professions
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT professions.*
+      FROM professions
+      WHERE professions.id = :profession_id
+      ORDER BY professions.name ASC
+
+  #
+  # streets
+  #
+
+  - collection: streets
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT id AS _id FROM streets
+      ORDER BY _id ASC
+
+  - data: streets
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT * FROM streets
+      ORDER BY streets.id ASC
+
+  - data: streets.addresses
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT addresses.*
+      FROM addresses
+      WHERE addresses.street_id = :id
+      ORDER BY addresses.houseno ASC
+
+  - data: streets.addresses.entries
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT entries.*
+      FROM addresses_entries as _join
+      INNER JOIN entries
+      ON entries.id = _join.entry_id
+      WHERE _join.address_id = :id
+      ORDER BY entries.surname, entries.first_name ASC
+
+  - data: streets.arrondissements
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT arrondissements.*
+      FROM arrondissements_streets AS _join
+      INNER JOIN arrondissements
+      ON arrondissements.id = _join.arrondissement_id
+      WHERE _join.street_id = :id
+      ORDER BY arrondissements.id ASC
+
+#
+# jekyll-paginate
+#
+
+paginate: 10
+paginate_path: /page-:num/
+
+#
+# jekyll-polyglot
+#
+
+default_lang: en
+
+languages:
+  - de
+  - en
+  - fr
+
+exclude_from_localization:
+  - json

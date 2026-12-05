@@ -1,0 +1,2 @@
+{%- assign data = site.data[page.collection] | where: "id", page._id | first -%}
+{%- assign i18n = site.data.i18n[site.active_lang] -%}
