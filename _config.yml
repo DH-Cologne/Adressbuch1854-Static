@@ -39,9 +39,7 @@ sqlite:
 
   - collection: arrondissements
     file: _sql/adressbuch1854.db
-    query: >
-      SELECT id AS _id FROM arrondissements
-      ORDER BY _id ASC
+    query: SELECT id AS _id FROM arrondissements ORDER BY _id ASC
 
   - data: arrondissements
     file: _sql/adressbuch1854.db
@@ -65,9 +63,7 @@ sqlite:
 
   - collection: entries
     file: _sql/adressbuch1854.db
-    query: >
-      SELECT id AS _id FROM entries
-      ORDER BY _id ASC
+    query: SELECT id AS _id FROM entries ORDER BY _id ASC
 
   - data: entries
     file: _sql/adressbuch1854.db
@@ -121,14 +117,6 @@ sqlite:
       WHERE _join.entry_id = :id
       ORDER BY original_references.id ASC
 
-  - data: entries.prof_categories
-    file: _sql/adressbuch1854.db
-    query: >
-      SELECT prof_categories.*
-      FROM prof_categories
-      WHERE prof_categories.id = :prof_category_id
-      ORDER BY prof_categories.name ASC
-
   - data: entries.professions
     file: _sql/adressbuch1854.db
     query: >
@@ -143,9 +131,7 @@ sqlite:
 
   - collection: streets
     file: _sql/adressbuch1854.db
-    query: >
-      SELECT id AS _id FROM streets
-      ORDER BY _id ASC
+    query: SELECT id AS _id FROM streets ORDER BY _id ASC
 
   - data: streets
     file: _sql/adressbuch1854.db
