@@ -13,7 +13,7 @@ render: default
   <link rel="canonical" href="{{ page.url | absolute_url }}"/>
 
   <!-- <link rel="stylesheet" href=""> -->
-  <!-- <script src="" type="module"></script> -->
+  <!-- <script type="module" src=""></script> -->
 
   {% for language in site.languages %}
     {% if language == site.default_lang %}
@@ -33,9 +33,9 @@ render: default
       <ul>
         {% for item in site.data.menu.header %}
           <li>
-            <a href="{{ item.href | relative_url }}">
-              {{ i18n.menu[item.name] }}
-            </a>
+            <a href="{{ item.href | relative_url }}" target="{%
+              if item.href contains '://' %}_blank{% endif
+            %}">{{ i18n.menu[item.name] }}</a>
           </li>
         {% endfor %}
       </ul>
@@ -51,9 +51,9 @@ render: default
       <ul>
         {% for item in site.data.menu.footer %}
           <li>
-            <a href="{{ item.href | relative_url }}">
-              {{ i18n.menu[item.name] }}
-            </a>
+            <a href="{{ item.href | relative_url }}" target="{%
+              if item.href contains '://' %}_blank{% endif
+            %}">{{ i18n.menu[item.name] }}</a>
           </li>
         {% endfor %}
       </ul>

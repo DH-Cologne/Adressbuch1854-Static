@@ -2,24 +2,22 @@
 # jekyll
 #
 
+baseurl: /
 permalink: pretty
 url: https://adressbuch1854.dhi-paris.fr
 
 collections:
   arrondissements: {output: true}
   entries: {output: true}
+  sheets: {output: true}
   streets: {output: true}
 
 defaults:
-  - scope: {type: pages}
-    values: {layout: page}
-
-  - scope: {type: arrondissements}
-    values: {layout: object}
-  - scope: {type: entries}
-    values: {layout: object}
-  - scope: {type: streets}
-    values: {layout: object}
+  - {scope: {path: _pages}, values: {layout: page}}
+  - {scope: {type: arrondissements}, values: {layout: object}}
+  - {scope: {type: entries}, values: {layout: object}}
+  - {scope: {type: sheets}, values: {layout: object}}
+  - {scope: {type: streets}, values: {layout: object}}
 
 exclude:
   - Dockerfile
@@ -47,14 +45,14 @@ autopages:
 pagination:
   enabled: true
   permalink: /page-:num/
-  sort_field: id
+  sort_field: _id
   sort_reverse: false
 
 #
 # jekyll-polyglot
 #
 
-default_lang: en
+default_lang: de
 
 languages:
   - de
@@ -139,7 +137,7 @@ sqlite:
       WHERE _join.street_id = :id
       ORDER BY arrondissements.id ASC
 
-  - data: entries.normdata_references
+  - data: entries.normdata
     file: _sql/adressbuch1854.db
     query: >
       SELECT normdata_references.*
@@ -147,7 +145,7 @@ sqlite:
       WHERE normdata_references.entry_id = :id
       ORDER BY normdata_references.identifier ASC
 
-  - data: entries.original_references
+  - data: entries.sheets
     file: _sql/adressbuch1854.db
     query: >
       SELECT original_references.*
@@ -164,6 +162,31 @@ sqlite:
       FROM professions
       WHERE professions.id = :profession_id
       ORDER BY professions.name ASC
+
+  #
+  # sheets
+  #
+
+  - collection: sheets
+    file: _sql/adressbuch1854.db
+    query: SELECT id AS _id FROM original_references ORDER BY _id ASC
+
+  - data: sheets
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT original_references.*
+      FROM original_references
+      ORDER BY original_references.id ASC
+
+  - data: sheets.entries
+    file: _sql/adressbuch1854.db
+    query: >
+      SELECT entries.*
+      FROM entries_original_references AS _join
+      INNER JOIN entries
+      ON entries.id = _join.entry_id
+      WHERE _join.original_reference_id = :id
+      ORDER BY entries.id ASC
 
   #
   # streets
