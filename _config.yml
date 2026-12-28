@@ -40,7 +40,7 @@ plugins:
 autopages:
   enabled: true
   collections:
-    layouts: [seek.html]
+    layouts: [ledger.html]
     permalink: /:coll/
     silent: false
 
