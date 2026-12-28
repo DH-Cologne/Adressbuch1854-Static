@@ -11,16 +11,22 @@ collections:
   streets: {output: true}
 
 defaults:
+  - scope: {type: pages}
+    values: {layout: page}
+
   - scope: {type: arrondissements}
-    values: {layout: arrondissement}
+    values: {layout: object}
   - scope: {type: entries}
-    values: {layout: entry}
+    values: {layout: object}
   - scope: {type: streets}
-    values: {layout: street}
+    values: {layout: object}
 
 exclude:
   - Dockerfile
   - README.md
+
+include:
+  - _pages
 
 plugins:
   - jekyll-paginate
@@ -46,6 +52,7 @@ languages:
   - fr
 
 exclude_from_localization:
+  - files
   - json
 
 #

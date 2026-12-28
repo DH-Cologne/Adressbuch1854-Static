@@ -1,0 +1,5 @@
+- name: github
+  href: https://github.com/dh-cologne/adressbuch1854-static
+
+- name: zenodo
+  href: https://doi.org/10.5281/zenodo.5524879

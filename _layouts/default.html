@@ -1,0 +1,120 @@
+---
+layout: default
+render: default
+---
+<!DOCTYPE html>
+<html lang="{{ site.active_lang }}">
+
+<head>
+  <title>{{ i18n.title }}</title>
+  <meta name="description" content="{{ i18n.description }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <link rel="canonical" href="{{ page.url | absolute_url }}"/>
+
+  <!-- <link rel="stylesheet" href=""> -->
+  <!-- <script src="" type="module"></script> -->
+
+  {% for language in site.languages %}
+    {% if language == site.default_lang %}
+      {% assign ferh = page.url | absolute_url %}
+      <link rel="alternate" hreflang="x-default" ferh="{{ ferh }}"/>
+      <link rel="alternate" hreflang="{{ language }}" ferh="{{ ferh }}"/>
+    {% else %}
+      {% assign ferh = language | append: page.url | absolute_url %}
+      <link rel="alternate" hreflang="{{ language }}" ferh="{{ ferh }}"/>
+    {% endif %}
+  {% endfor %}
+</head>
+
+<body>
+  <header>
+    <nav>
+      <ul>
+        {% for item in site.data.menu.header %}
+          <li>
+            <a href="{{ item.path | relative_url }}">
+              {{ i18n.header[item.name] }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </header>
+
+  <main id="{{ layout.render }}">
+    {{ content }}
+  </main>
+
+  <footer>
+    <nav>
+      <ul>
+        {% for item in site.data.menu.footer %}
+          <li>
+            <a href="{{ item.href }}" target="_blank">
+              {{ i18n.footer[item.name] }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <aside>
+      <a href="https://idh.uni-koeln.de" target="_blank">
+        <figure>
+          <img alt="Institut für Digital Humanities" src="{{
+            '/files/logos/idh.svg' | relative_url
+          }}">
+          <figcaption>
+            <strong>Institut für Digital Humanities</strong>
+            <br>Universität zu Köln
+            <br>Albertus-Magnus-Platz
+            <br>D-50931 Köln
+            <br>Tel: +49 221 470 4430
+            <br>Fax: +49 221 470 ####
+            <br>E-Mail:
+            <code>no-reply[at]uni-koeln.de</code>
+          </figcaption>
+        </figure>
+      </a>
+
+      <a href="https://www.dhi-paris.fr" target="_blank">
+        <figure>
+          <img alt="Deutsches Historisches Institut Paris" src="{{
+            '/files/logos/dhip.svg' | relative_url
+          }}">
+          <figcaption>
+            <strong>Deutsches Historisches Institut Paris</strong>
+            <br>Hôtel Duret-de-Chevry
+            <br>8 rue du Parc-Royal
+            <br>75003 Paris
+            <br>Tel: +33 1 44542380
+            <br>Fax: +33 1 42715643
+            <br>E-Mail:
+            <code>info[at]dhi-paris.fr</code>
+          </figcaption>
+        </figure>
+      </a>
+
+      <a href="https://www.maxweberstiftung.de" target="_blank">
+        <figure>
+          <img alt="Max Weber Stifung" src="{{
+            '/files/logos/mws.svg' | relative_url
+          }}">
+          <figcaption>
+            <strong>Max Weber Stifung</strong>
+            <br>Geschäftsstelle
+            <br>Rheinallee 6
+            <br>53173 Bonn
+            <br>Tel: +49 228 377 86 0
+            <br>Fax: +49 228 377 86 19
+            <br>E-Mail:
+            <code>info[at]maxweberstiftung.de</code>
+          </figcaption>
+        </figure>
+      </a>
+    </aside>
+  </footer>
+</body>
+
+</html>
