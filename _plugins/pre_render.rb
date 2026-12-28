@@ -3,7 +3,7 @@ Jekyll::Hooks.register :site, :pre_render do |_, drop|
 end
 
 Jekyll::Hooks.register :documents, :pre_render do |_, drop|
-  drop["data"] = drop.site.data[drop.page.collection].find{
+  drop.page["data"] = drop.site.data[drop.page.collection].find{
     |item| item["id"] === drop.page["_id"]
   }
 end

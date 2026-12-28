@@ -5,5 +5,5 @@ render: object
 {% include {{ page.collection }}.html %}
 
 <script id="data" type="application/json">
-  {{ data | jsonify }}
+  {{ page.data | jsonify }}
 </script>
