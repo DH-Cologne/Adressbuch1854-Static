@@ -2,13 +2,13 @@
 # jekyll
 #
 
+permalink: pretty
 url: https://adressbuch1854.dhi-paris.fr
 
 collections:
-  _: &_ {output: true, permalink: /:collection/:name/}
-  arrondissements: *_
-  entries: *_
-  streets: *_
+  arrondissements: {output: true}
+  entries: {output: true}
+  streets: {output: true}
 
 defaults:
   - scope: {type: arrondissements}
