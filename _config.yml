@@ -23,9 +23,30 @@ exclude:
   - README.md
 
 plugins:
-  - jekyll_sqlite
   - jekyll-paginate
   - jekyll-polyglot
+  - jekyll_sqlite
+
+#
+# jekyll-paginate
+#
+
+paginate: 10
+paginate_path: /page-:num/
+
+#
+# jekyll-polyglot
+#
+
+default_lang: en
+
+languages:
+  - de
+  - en
+  - fr
+
+exclude_from_localization:
+  - json
 
 #
 # jekyll_sqlite
@@ -166,24 +187,3 @@ sqlite:
       ON arrondissements.id = _join.arrondissement_id
       WHERE _join.street_id = :id
       ORDER BY arrondissements.id ASC
-
-#
-# jekyll-paginate
-#
-
-paginate: 10
-paginate_path: /page-:num/
-
-#
-# jekyll-polyglot
-#
-
-default_lang: en
-
-languages:
-  - de
-  - en
-  - fr
-
-exclude_from_localization:
-  - json
