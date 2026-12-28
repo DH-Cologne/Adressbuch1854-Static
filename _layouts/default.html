@@ -6,8 +6,8 @@ render: default
 <html lang="{{ site.active_lang }}">
 
 <head>
-  <title>{{ i18n.title }}</title>
-  <meta name="description" content="{{ i18n.description }}">
+  <title>{{ i18n.site.title }}</title>
+  <meta name="description" content="{{ i18n.site.description }}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="content-type" content="text/html; charset=utf-8">
   <link rel="canonical" href="{{ page.url | absolute_url }}"/>
@@ -33,8 +33,8 @@ render: default
       <ul>
         {% for item in site.data.menu.header %}
           <li>
-            <a href="{{ item.path | relative_url }}">
-              {{ i18n.header[item.name] }}
+            <a href="{{ item.href | relative_url }}">
+              {{ i18n.menu[item.name] }}
             </a>
           </li>
         {% endfor %}
@@ -51,8 +51,8 @@ render: default
       <ul>
         {% for item in site.data.menu.footer %}
           <li>
-            <a href="{{ item.href }}" target="_blank">
-              {{ i18n.footer[item.name] }}
+            <a href="{{ item.href | relative_url }}">
+              {{ i18n.menu[item.name] }}
             </a>
           </li>
         {% endfor %}

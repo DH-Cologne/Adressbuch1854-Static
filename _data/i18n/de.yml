@@ -1,18 +1,11 @@
-#
-# common
-#
+site:
+  title: Adressbuch 1854
+  description: Adressbuch der Deutschen in Paris für das Jahr 1854
 
-title: Adressbuch 1854
-description: Adressbuch der Deutschen in Paris für das Jahr 1854
-
-#
-# menu
-#
-
-header:
-  about: Über
+menu:
   home: Startseite
+  about: Über
 
-footer:
+  imprint: Impressum
   github: GitHub Repositorium
   zenodo: Zenodo Publikation

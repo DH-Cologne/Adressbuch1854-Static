@@ -1,18 +1,11 @@
-#
-# common
-#
+site:
+  title: Carnet d'Adresses 1854
+  description: Carnet d'Adresses des Allemands pour l'Année 1854
 
-title: Carnet d'Adresses 1854
-description: Carnet d'Adresses des Allemands pour l'Année 1854
-
-#
-# menu
-#
-
-header:
-  about: À propos
+menu:
   home: Page d'Accueil
+  about: À propos
 
-footer:
+  imprint: Mentions légales
   github: Dépôt GitHub
   zenodo: Publication sur Zenodo

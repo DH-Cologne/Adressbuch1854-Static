@@ -1,18 +1,11 @@
-#
-# common
-#
+site:
+  title: Address Book 1854
+  description: Address Book of Germans in Paris for the Year 1854
 
-title: Address Book 1854
-description: Address Book of Germans in Paris for the Year 1854
-
-#
-# menu
-#
-
-header:
-  about: About
+menu:
   home: Homepage
+  about: About
 
-footer:
+  imprint: Imprint
   github: GitHub Repository
   zenodo: Zenodo Publication
