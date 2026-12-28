@@ -29,16 +29,26 @@ include:
   - _pages
 
 plugins:
-  - jekyll-paginate
+  - jekyll-paginate-v2
   - jekyll-polyglot
   - jekyll_sqlite
 
 #
-# jekyll-paginate
+# jekyll-paginate-v2
 #
 
-paginate: 10
-paginate_path: /page-:num/
+autopages:
+  enabled: true
+  collections:
+    layouts: [seek.html]
+    permalink: /:coll/
+    silent: false
+
+pagination:
+  enabled: true
+  permalink: /page-:num/
+  sort_field: id
+  sort_reverse: false
 
 #
 # jekyll-polyglot
