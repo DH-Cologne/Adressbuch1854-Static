@@ -82,7 +82,8 @@ sqlite:
   - data: arrondissements
     file: _sql/adressbuch1854.db
     query: >
-      SELECT * FROM arrondissements
+      SELECT arrondissements.*
+      FROM arrondissements
       ORDER BY arrondissements.id ASC
 
   - data: arrondissements.streets
@@ -106,7 +107,8 @@ sqlite:
   - data: entries
     file: _sql/adressbuch1854.db
     query: >
-      SELECT * FROM entries
+      SELECT entries.*
+      FROM entries
       ORDER BY entries.id ASC
 
   - data: entries.addresses
@@ -174,7 +176,8 @@ sqlite:
   - data: streets
     file: _sql/adressbuch1854.db
     query: >
-      SELECT * FROM streets
+      SELECT streets.*
+      FROM streets
       ORDER BY streets.id ASC
 
   - data: streets.addresses
